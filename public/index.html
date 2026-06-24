@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TikTok Product Studio</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="toolbar">
+        <div>
+          <h1>TikTok Product Studio</h1>
+          <p id="statusText">Checking ComfyUI...</p>
+        </div>
+        <button id="refreshBtn" type="button">Refresh</button>
+      </header>
+      <div id="remoteBanner" class="remoteBanner" hidden>
+        <strong>远程 ComfyUI 连接失败</strong>
+        <span id="remoteBannerText">正在检测 gamebox.local:8188...</span>
+      </div>
+
+      <section class="workspace">
+        <aside class="assetPane">
+          <div class="sectionHead">
+            <div>
+              <h2>1. 选择处理好的产品图</h2>
+              <span id="assetCount"></span>
+            </div>
+          </div>
+          <div id="assetGrid" class="assetGrid"></div>
+        </aside>
+
+        <section class="middlePane">
+          <div class="sectionHead">
+            <div>
+              <h2>2. 生成 5 张效果图</h2>
+              <span>默认低清晰度，9:16 TikTok 竖图</span>
+            </div>
+          </div>
+
+          <div class="selectedBox">
+            <img id="selectedPreview" alt="Selected product reference" />
+          </div>
+
+          <form id="imageForm" class="controls">
+            <label>
+              效果图模式
+              <select name="imageEngine">
+                <option value="poster_composite">创意海报合成，保留商品但明显换背景/构图</option>
+                <option value="local_filter">本地保真滤镜，只调色不生成新内容</option>
+                <option value="qwen_image">Qwen-Image 本地 AI 实验模式，真实生成但可能很慢</option>
+                <option value="flux2pro">Flux2 Pro AI 效果图，需要 ComfyUI 登录</option>
+              </select>
+            </label>
+            <p class="modeNote">创意海报合成不会 AI 重绘商品本体，速度快，五张会有不同背景、光效和构图。Qwen-Image 是真 AI 图生图，但当前远端机器运行很慢。</p>
+
+            <label>
+              效果图正向提示词
+              <textarea name="imagePrompt" rows="4">Cinematic streetwear campaign, neon rain, red and gold rim light, premium fashion poster, keep the hoodie print readable and unchanged.</textarea>
+              <select id="imagePromptHistory" data-target="imagePrompt"><option value="">选择历史提示词...</option></select>
+            </label>
+
+            <label>
+              效果图负向提示词
+              <textarea name="imageNegativePrompt" rows="3">do not redraw product text, do not change Chinese characters, do not alter garment artwork</textarea>
+              <select id="imageNegativeHistory" data-target="imageNegativePrompt"><option value="">选择历史负向提示词...</option></select>
+            </label>
+
+            <div class="row">
+              <label>
+                图片清晰度
+                <select name="imageQuality">
+                  <option value="low">低清晰度</option>
+                  <option value="medium">中清晰度</option>
+                  <option value="high">高清晰度</option>
+                </select>
+              </label>
+              <label>
+                生成数量
+                <select name="imageCount">
+                  <option value="5">5 张</option>
+                  <option value="3">3 张</option>
+                  <option value="1">1 张</option>
+                </select>
+              </label>
+              <label>
+                Seed
+                <input name="seed" type="number" min="0" max="2147483647" value="0" />
+              </label>
+            </div>
+
+            <div class="actions">
+              <button id="generateImagesBtn" type="submit">生成 5 张效果图</button>
+              <button id="regenerateImagesBtn" type="button">重新生成</button>
+            </div>
+            <p id="imageRunState" class="runState"></p>
+          </form>
+
+          <div id="effectGrid" class="effectGrid"></div>
+        </section>
+
+        <section class="videoPane">
+          <div class="sectionHead">
+            <div>
+              <h2>3. 选中效果图后生成视频</h2>
+              <span>视频固定 TikTok 9:16</span>
+            </div>
+          </div>
+
+          <div class="selectedEffect">
+            <img id="effectPreview" alt="Selected effect image" />
+            <p id="effectLabel">还没有选择效果图</p>
+          </div>
+
+          <form id="videoForm" class="controls">
+            <label>
+              视频正向提示词
+              <textarea name="videoPrompt" rows="4">Slow push-in, subtle parallax, cinematic rain and smoke, premium streetwear mood. Preserve all product text, Chinese artwork, and garment details.</textarea>
+              <select id="videoPromptHistory" data-target="videoPrompt"><option value="">选择历史提示词...</option></select>
+            </label>
+
+            <label>
+              视频负向提示词
+              <textarea name="videoNegativePrompt" rows="3">changed hoodie text, altered Chinese characters, modified garment artwork, warped graphic, different product</textarea>
+              <select id="videoNegativeHistory" data-target="videoNegativePrompt"><option value="">选择历史负向提示词...</option></select>
+            </label>
+
+            <label>
+              Camera Motion
+              <select name="motion">
+                <option>slow push-in, subtle parallax</option>
+                <option>slow orbit, keep garment print readable</option>
+                <option>gentle handheld streetwear shot</option>
+                <option>subtle vertical dolly with light sweep</option>
+              </select>
+            </label>
+
+            <div class="row">
+              <label>
+                视频清晰度
+                <select name="videoQuality">
+                  <option value="low">低清晰度</option>
+                  <option value="medium">中清晰度</option>
+                  <option value="high">高清晰度</option>
+                </select>
+              </label>
+              <label>
+                时长
+                <input name="duration" type="number" min="2" max="15" value="5" />
+              </label>
+              <label>
+                Seed
+                <input name="seed" type="number" min="0" max="2147483647" value="0" />
+              </label>
+            </div>
+
+            <label>
+              输出文件名前缀
+              <input name="filenamePrefix" value="tiktok_" />
+            </label>
+
+            <div class="actions">
+              <button id="generateVideoBtn" type="submit">生成视频</button>
+            </div>
+            <p id="videoRunState" class="runState"></p>
+          </form>
+
+          <video id="resultVideo" controls playsinline hidden></video>
+        </section>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

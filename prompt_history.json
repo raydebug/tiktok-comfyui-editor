@@ -1,0 +1,19 @@
+{
+  "imagePrompt": [
+    "打扮嘻哈风的年轻人穿着这件衣服快活地走在华光异彩的街道，在下着小雨的夜晚",
+    "Cinematic streetwear campaign, neon rain, red and gold rim light, premium fashion poster, keep the hoodie print readable and unchanged.",
+    "bold TikTok streetwear poster, dramatic neon lighting, high energy, keep the product untouched",
+    "Cinematic streetwear campaign, neon rain, premium fashion poster, keep product unchanged.",
+    "Cinematic TikTok streetwear key visual, dramatic neon rain, smoky dark urban background, premium fashion poster lighting, preserve the garment exactly and keep all printed text and artwork unchanged.",
+    "test preserve product"
+  ],
+  "imageNegativePrompt": [
+    "do not redraw product text, do not change Chinese characters, do not alter garment artwork",
+    "change product, alter product artwork, watermark, seller logo",
+    "changed product text, altered artwork, watermark",
+    "changed product text, altered Chinese characters, modified garment artwork, distorted print, different garment, watermark, seller logo",
+    "do not change text"
+  ],
+  "videoPrompt": [],
+  "videoNegativePrompt": []
+}

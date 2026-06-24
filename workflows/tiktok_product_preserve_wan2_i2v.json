@@ -1,0 +1,45 @@
+{
+  "1": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "13_red_back_model.jpg"
+    }
+  },
+  "2": {
+    "class_type": "Wan2ImageToVideoApi",
+    "inputs": {
+      "model": {
+        "key": "wan2.7-i2v",
+        "inputs": {
+          "prompt": "Create a short vertical TikTok fashion video from the reference product photo. Preserve the hoodie exactly: do not alter the garment colour, cut, printed text, Chinese characters, back artwork, line art, logos, seams, pockets, drawstrings, or fabric pattern. The hoodie and its printed graphic must remain the same physical product throughout the whole video. Camera motion: slow push-in, very subtle parallax. Visual style: cinematic. Mood and background: neon rain streetwear, red and gold rim light. Only animate camera movement, subtle fabric parallax, background atmosphere, rain, smoke, sparks, and lighting. No new product text overlays unless separately added in editing; no marketplace UI; no seller branding.",
+          "negative_prompt": "changing hoodie text, altered Chinese characters, modified garment artwork, different print, different product, new logo on hoodie, translated text on garment, garbled lettering, misspelled typography, warped graphic, deformed hoodie, extra sleeves, wrong color, marketplace screenshot, seller watermark, Taobao, eBay, Amazon",
+          "resolution": "720P",
+          "duration": 5
+        }
+      },
+      "first_frame": [
+        "1",
+        0
+      ],
+      "last_frame": [
+        "1",
+        0
+      ],
+      "seed": 0,
+      "prompt_extend": false,
+      "watermark": false
+    }
+  },
+  "3": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "video": [
+        "2",
+        0
+      ],
+      "filename_prefix": "tiktok_product_preserve",
+      "format": "mp4",
+      "codec": "h264"
+    }
+  }
+}
